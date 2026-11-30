@@ -474,15 +474,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Código Perfil *</label>
-                        <input type="text" id="profile-code" required placeholder="Ej. PRF-LIP" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono uppercase focus:ring-2 focus:ring-brand-500 outline-none">
+                        <input type="text" id="profile-code" required placeholder="Ej. PRF-HEM" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono uppercase focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nombre del Perfil *</label>
-                        <input type="text" id="profile-name" required placeholder="Ej. Perfil Lipídico Completo" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                        <input type="text" id="profile-name" required placeholder="Ej. Hemograma Completo" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Descripción</label>
-                        <input type="text" id="profile-desc" placeholder="Ej. Evaluación de riesgo cardiovascular y lípidos" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                        <input type="text" id="profile-desc" placeholder="Ej. Serie roja, serie blanca y plaquetas" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Precio Paquete *</label>
@@ -491,8 +491,24 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Seleccione las Pruebas que componen este Perfil *</label>
-                    <input type="text" id="profile-test-search" onkeyup="filterProfileTestsList()" placeholder="Buscar prueba por nombre o área..." class="w-full px-3 py-2 mb-2 border border-slate-300 rounded-xl text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase">Seleccione las Pruebas que componen este Perfil *</label>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="selectAllProfileTests(true)" class="px-2.5 py-1 text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200 rounded-lg hover:bg-brand-100">
+                                Todas las pruebas
+                            </button>
+                            <button type="button" onclick="selectProfileTestsByArea()" class="px-2.5 py-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg hover:bg-emerald-100">
+                                Por Área (Ej. Hemograma)
+                            </button>
+                            <button type="button" onclick="selectAllProfileTests(false)" class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-200">
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+                    <select id="profile-area-quick-select" onchange="applyQuickAreaSelection(this.value)" class="hidden w-full px-3 py-1.5 mb-2 border border-emerald-300 rounded-xl text-xs bg-emerald-50/50">
+                        <option value="">Elige un área para marcar todas sus pruebas...</option>
+                    </select>
+                    <input type="text" id="profile-test-search" onkeyup="filterProfileTestsList()" placeholder="Buscar prueba por nombre o código..." class="w-full px-3 py-2 mb-2 border border-slate-300 rounded-xl text-xs">
                     <div id="profile-tests-checklist" class="max-h-56 overflow-y-auto border border-slate-200 rounded-xl p-3 space-y-1.5 bg-slate-50"></div>
                 </div>
 
@@ -1409,7 +1425,7 @@
 
         window.deletePatient = async function(id) {
             if (!confirm('¿Eliminar este paciente?')) return;
-            db.patients = db.patients.filter(p => p.id !== id);
+            db.patients = toCleanArray(db.patients).filter(p => String(p.id) !== String(id));
             const ok = await syncBranch('patients');
             renderCurrentView();
             if (ok) showToast('Paciente eliminado');
@@ -1651,7 +1667,7 @@
 
         window.deleteOrder = async function(orderId) {
             if (!confirm(`¿Eliminar la orden ${orderId}?`)) return;
-            db.orders = db.orders.filter(o => o.id !== orderId);
+            db.orders = toCleanArray(db.orders).filter(o => String(o.id) !== String(orderId));
             const ok = await syncBranch('orders');
             renderCurrentView();
             if (ok) showToast('Orden eliminada');
@@ -1823,7 +1839,7 @@
                                             </div>
                                         </div>
                                         <p class="text-xs text-slate-500">${prf.desc || ''}</p>
-                                        <p class="text-xs text-slate-600 font-medium">${(prf.testIds || []).length} pruebas incluidas</p>
+                                        <p class="text-xs text-slate-600 font-medium">${toCleanArray(prf.testIds).length} pruebas incluidas</p>
                                     </div>
                                 `).join('')}
                             </div>
@@ -1872,7 +1888,7 @@
 
         window.deleteArea = async function(id) {
             if (!confirm('¿Eliminar esta área clínica?')) return;
-            db.areas = db.areas.filter(a => a.id !== id);
+            db.areas = toCleanArray(db.areas).filter(a => String(a.id) !== String(id));
             const ok = await syncBranch('areas');
             renderCurrentView();
             if (ok) showToast('Área eliminada');
@@ -1956,7 +1972,7 @@
 
         window.deleteTest = async function(id) {
             if (!confirm('¿Eliminar esta prueba del catálogo?')) return;
-            db.tests = db.tests.filter(t => t.id !== id);
+            db.tests = toCleanArray(db.tests).filter(t => String(t.id) !== String(id));
             const ok = await syncBranch('tests');
             renderCurrentView();
             if (ok) showToast('Prueba eliminada');
@@ -1967,10 +1983,11 @@
         window.openProfileModal = function(profileId = null) {
             document.getElementById('form-profile').reset();
             document.getElementById('profile-id').value = '';
+            document.getElementById('profile-area-quick-select').classList.add('hidden');
             profileSelectedTestIds = new Set();
 
             if (profileId) {
-                const prf = db.profiles.find(item => item.id === profileId);
+                const prf = db.profiles.find(item => String(item.id) === String(profileId));
                 if (prf) {
                     document.getElementById('modal-profile-title').textContent = 'Editar Perfil Clínico';
                     document.getElementById('profile-id').value = prf.id;
@@ -1978,7 +1995,7 @@
                     document.getElementById('profile-name').value = prf.name;
                     document.getElementById('profile-desc').value = prf.desc || '';
                     document.getElementById('profile-price').value = prf.price ?? 0;
-                    profileSelectedTestIds = new Set(prf.testIds || []);
+                    profileSelectedTestIds = new Set(toCleanArray(prf.testIds));
                 }
             } else {
                 document.getElementById('modal-profile-title').textContent = 'Crear Nuevo Perfil Clínico';
@@ -1997,15 +2014,54 @@
             renderProfileChecklist(document.getElementById('profile-test-search').value.toLowerCase());
         };
 
+        window.selectAllProfileTests = function(check) {
+            const q = (document.getElementById('profile-test-search')?.value || '').toLowerCase();
+            const targets = db.tests.filter(t =>
+                !q || t.name.toLowerCase().includes(q) || t.code.toLowerCase().includes(q)
+            );
+            targets.forEach(t => {
+                if (check) profileSelectedTestIds.add(t.id);
+                else profileSelectedTestIds.delete(t.id);
+            });
+            renderProfileChecklist(q);
+            showToast(check ? `Se marcaron ${targets.length} pruebas` : 'Selección limpiada');
+        };
+
+        window.selectProfileTestsByArea = function() {
+            const sel = document.getElementById('profile-area-quick-select');
+            if (!sel) return;
+            sel.innerHTML = `<option value="">Elige un área para marcar todas sus pruebas...</option>` +
+                db.areas.map(a => {
+                    const count = db.tests.filter(t => String(t.areaId) === String(a.id)).length;
+                    return `<option value="${a.id}">${a.name} (${count} pruebas)</option>`;
+                }).join('');
+            sel.classList.toggle('hidden');
+        };
+
+        window.applyQuickAreaSelection = function(areaId) {
+            if (!areaId) return;
+            const matching = db.tests.filter(t => String(t.areaId) === String(areaId));
+            matching.forEach(t => profileSelectedTestIds.add(t.id));
+            const q = (document.getElementById('profile-test-search')?.value || '').toLowerCase();
+            renderProfileChecklist(q);
+            showToast(`Se agregaron ${matching.length} pruebas del área seleccionada`);
+        };
+
         function renderProfileChecklist(query) {
             const list = db.tests.filter(t => t.name.toLowerCase().includes(query) || t.code.toLowerCase().includes(query));
-            document.getElementById('profile-tests-checklist').innerHTML = list.map(t => `
-                <label class="flex items-center gap-2 text-xs p-1.5 rounded bg-white border border-slate-200 cursor-pointer">
-                    <input type="checkbox" class="prf-test-cb rounded text-brand-600" value="${t.id}" ${profileSelectedTestIds.has(t.id) ? 'checked' : ''} onchange="toggleProfileTestSelection('${t.id}', this.checked)">
-                    <span class="font-mono text-slate-500">${t.code}</span>
-                    <span class="font-medium text-slate-800">${t.name}</span>
-                </label>
-            `).join('') || `<p class="text-xs text-slate-400">No hay pruebas disponibles.</p>`;
+            document.getElementById('profile-tests-checklist').innerHTML = list.map(t => {
+                const area = db.areas.find(a => String(a.id) === String(t.areaId));
+                return `
+                    <label class="flex items-center justify-between gap-2 text-xs p-1.5 rounded bg-white border border-slate-200 cursor-pointer">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <input type="checkbox" class="prf-test-cb rounded text-brand-600 shrink-0" value="${t.id}" ${profileSelectedTestIds.has(t.id) ? 'checked' : ''} onchange="toggleProfileTestSelection('${t.id}', this.checked)">
+                            <span class="font-mono text-slate-500 shrink-0">${t.code}</span>
+                            <span class="font-medium text-slate-800 truncate">${t.name}</span>
+                        </span>
+                        ${area ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">${area.name}</span>` : ''}
+                    </label>
+                `;
+            }).join('') || `<p class="text-xs text-slate-400">No hay pruebas disponibles.</p>`;
         }
 
         window.saveProfile = async function(e) {
@@ -2025,8 +2081,9 @@
                 testIds
             };
             if (id) {
-                const idx = db.profiles.findIndex(p => p.id === id);
+                const idx = db.profiles.findIndex(p => String(p.id) === String(id));
                 if (idx !== -1) db.profiles[idx] = payload;
+                else db.profiles.push(payload);
             } else {
                 db.profiles.push(payload);
             }
@@ -2038,10 +2095,10 @@
 
         window.deleteProfile = async function(id) {
             if (!confirm('¿Eliminar este perfil clínico?')) return;
-            db.profiles = db.profiles.filter(p => p.id !== id);
+            db.profiles = toCleanArray(db.profiles).filter(p => String(p.id) !== String(id));
             const ok = await syncBranch('profiles');
             renderCurrentView();
-            if (ok) showToast('Perfil eliminado');
+            if (ok) showToast('Perfil eliminado de Firebase');
         };
 
         // =====================================================================
@@ -2511,4 +2568,3 @@
     </script>
 
 </body></html>
-```[cite: 10]
