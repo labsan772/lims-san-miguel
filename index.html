@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LIMS Pro - Sistema de Gestión de Laboratorio Clínico</title>
@@ -12,7 +11,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -137,7 +136,7 @@
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900">
 
     <!-- Pantalla de Inicio de Sesión Firebase -->
-    <div id="firebase-login-screen" class="fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4">
+    <div id="firebase-login-screen" class="fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 border border-slate-200">
             <div class="flex items-center gap-3 mb-5">
                 <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
@@ -167,7 +166,7 @@
     </div>
 
     <!-- Contenedor Principal de la App -->
-    <div id="app" class="hidden flex h-screen overflow-hidden">
+    <div id="app" class="flex h-screen overflow-hidden">
         
         <!-- Overlay móvil/tablet para menú -->
         <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden backdrop-blur-xs transition-opacity"></div>
@@ -180,8 +179,8 @@
                     <i data-lucide="flask-conical" class="w-6 h-6"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h1 id="sidebar-lab-name" class="text-white font-bold text-sm truncate">Laboratorio Clínico San Miguel</h1>
-                    <p id="sidebar-lab-subtitle" class="text-xs text-slate-400 truncate">Análisis Clínicos</p>
+                    <h1 id="sidebar-lab-name" class="text-white font-bold text-sm truncate">LABORATORIO DE ANALISIS CLINICO SAN MIGUEL SRL</h1>
+                    <p id="sidebar-lab-subtitle" class="text-xs text-slate-400 truncate">Análisis Clínicos, Microbiología</p>
                 </div>
                 <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1 rounded-lg">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -190,7 +189,7 @@
 
             <!-- Navegación Principal -->
             <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-brand-600 text-white">
+                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                     <span>Panel de Control</span>
                 </button>
@@ -198,7 +197,7 @@
                     <i data-lucide="users" class="w-4 h-4"></i>
                     <span>Pacientes</span>
                 </button>
-                <button onclick="navigateTo('orders')" data-nav="orders" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                <button onclick="navigateTo('orders')" data-nav="orders" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-brand-600 text-white shadow-xs">
                     <i data-lucide="clipboard-list" class="w-4 h-4"></i>
                     <span>Órdenes y Resultados</span>
                 </button>
@@ -233,9 +232,9 @@
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <span id="fb-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span id="fb-sync-text">Firebase Conectado</span>
+                        <span id="fb-sync-text">En tiempo real</span>
                     </div>
-                    <span class="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded">LIMS v4.0</span>
+                    <span class="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded">LIMS v4.1</span>
                 </div>
                 <button onclick="logoutFirebase()" class="w-full text-left text-[11px] text-slate-400 hover:text-white flex items-center gap-1.5 pt-1">
                     <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -253,7 +252,7 @@
                     <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
-                    <h2 id="page-title" class="text-lg sm:text-xl font-bold text-slate-800 truncate">Panel de Control</h2>
+                    <h2 id="page-title" class="text-lg sm:text-xl font-bold text-slate-800 truncate">Órdenes y Resultados</h2>
                 </div>
                 
                 <div class="flex items-center gap-2 sm:gap-3">
@@ -269,9 +268,7 @@
             </header>
 
             <!-- Contenedor de Vistas Dinámicas -->
-            <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-                <!-- Renderizado dinámico JS -->
-            </main>
+            <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8"></main>
         </div>
     </div>
 
@@ -300,7 +297,7 @@
                         <input type="text" id="patient-ci" required placeholder="Ej. 8473920 LP" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Sexo Biológico *</label>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Sexo *</label>
                         <select id="patient-sex" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none bg-white">
                             <option value="F">Femenino</option>
                             <option value="M">Masculino</option>
@@ -311,16 +308,20 @@
                         <input type="date" id="patient-dob" required onchange="updateCalculatedAge()" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Edad Calculada</label>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Edad</label>
                         <input type="text" id="patient-age-display" readonly placeholder="Automático" class="w-full px-3.5 py-2 border border-slate-200 bg-slate-50 rounded-xl text-sm text-slate-600 font-medium">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Teléfono / WhatsApp</label>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Número de Celular / WhatsApp</label>
                         <input type="tel" id="patient-phone" placeholder="Ej. 71234567" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Correo Electrónico</label>
                         <input type="email" id="patient-email" placeholder="paciente@correo.com" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Residencia / Domicilio</label>
+                        <input type="text" id="patient-address" placeholder="Ej. Barrio Lourdes, Calle Sucre #123, Tarija" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Médico Solicitante</label>
@@ -504,7 +505,7 @@
     </div>
 
     <!-- 5. Modal Nueva Orden de Laboratorio -->
-    <div id="modal-new-order" class="fixed inset-0 bg-slate-900/60 z-40 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div id="modal-new-order" class="fixed inset-0 bg-slate-900/60 z-40 items-center justify-center p-4 backdrop-blur-xs hidden">
         <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
                 <h3 class="font-bold text-slate-800 text-lg">Crear Nueva Orden de Análisis</h3>
@@ -522,6 +523,22 @@
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Médico Solicitante</label>
                         <input type="text" id="order-doctor" placeholder="Nombre del médico o Particular" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                     </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Número de Celular</label>
+                        <input type="tel" id="order-phone" placeholder="Ej. 71234567" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Residencia / Domicilio</label>
+                        <input type="text" id="order-address" placeholder="Dirección o residencia del paciente" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Resumen de Edad y Sexo separados del paciente seleccionado -->
+                <div id="order-patient-demographics" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div><span class="text-slate-500 block">Edad</span><strong id="order-pat-age" class="text-slate-800">-</strong></div>
+                    <div><span class="text-slate-500 block">Sexo</span><strong id="order-pat-sex" class="text-slate-800">-</strong></div>
+                    <div><span class="text-slate-500 block">Celular</span><strong id="order-pat-phone-preview" class="text-slate-800 font-mono">-</strong></div>
+                    <div><span class="text-slate-500 block">Residencia / Domicilio</span><strong id="order-pat-address-preview" class="text-slate-800 truncate block">-</strong></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -548,7 +565,7 @@
                     </div>
                     <div class="text-right">
                         <span class="text-xs text-slate-500 block">Total Estimado</span>
-                        <span id="order-total-price" class="text-xl font-bold text-brand-700 font-mono">0.00</span>
+                        <span id="order-total-price" class="text-xl font-bold text-brand-700 font-mono">Bs. 0.00</span>
                     </div>
                 </div>
 
@@ -590,7 +607,7 @@
     </div>
 
     <!-- 7. Modal Vista Previa de Informe Clínico -->
-    <div id="modal-report" class="fixed inset-0 bg-slate-900/75 z-50 hidden items-center justify-center p-2 sm:p-6 backdrop-blur-xs">
+    <div id="modal-report" class="fixed inset-0 bg-slate-900/75 z-50 items-center justify-center p-2 sm:p-6 backdrop-blur-xs hidden">
         <div class="bg-slate-100 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[95vh] flex flex-col overflow-hidden">
             <div class="no-print px-4 sm:px-6 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -628,16 +645,15 @@
             </div>
 
             <div id="report-scroll-wrapper" class="flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center">
-                <div id="print-area" class="w-full max-w-[215mm]">
-                </div>
+                <div id="print-area" class="w-full max-w-[215mm]"></div>
             </div>
         </div>
     </div>
 
     <!-- Notificación Toast -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium pointer-events-none">
-        <i id="toast-icon" data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-        <span id="toast-message">Acción completada</span>
+        <i data-lucide="check-circle" id="toast-icon" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-message">Notificación</span>
     </div>
 
     <!-- ===================================================================== -->
@@ -1034,6 +1050,10 @@
             return `${years} años`;
         }
 
+        function formatSexLabel(sex) {
+            return sex === 'M' ? 'Masculino' : 'Femenino';
+        }
+
         window.updateCalculatedAge = function() {
             const dob = document.getElementById('patient-dob').value;
             document.getElementById('patient-age-display').value = calculateAge(dob);
@@ -1265,7 +1285,8 @@
             const filtered = db.patients.filter(p => 
                 p.name.toLowerCase().includes(patientSearchQuery.toLowerCase()) ||
                 p.ci.toLowerCase().includes(patientSearchQuery.toLowerCase()) ||
-                (p.phone && p.phone.includes(patientSearchQuery))
+                (p.phone && p.phone.includes(patientSearchQuery)) ||
+                (p.address && p.address.toLowerCase().includes(patientSearchQuery.toLowerCase()))
             );
 
             container.innerHTML = `
@@ -1273,7 +1294,7 @@
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="relative flex-1 max-w-md">
                             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" value="${patientSearchQuery}" oninput="handlePatientSearch(this.value)" placeholder="Buscar paciente por nombre, CI o teléfono..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                            <input type="text" value="${patientSearchQuery}" oninput="handlePatientSearch(this.value)" placeholder="Buscar por nombre, CI, celular o domicilio..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                         </div>
                         <button onclick="openPatientModal()" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-xs">
                             <i data-lucide="user-plus" class="w-4 h-4"></i> Registrar Paciente
@@ -1287,9 +1308,9 @@
                                     <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
                                         <th class="py-3.5 px-6 font-semibold">Paciente</th>
                                         <th class="py-3.5 px-6 font-semibold">CI / Documento</th>
-                                        <th class="py-3.5 px-6 font-semibold">Edad / Sexo</th>
-                                        <th class="py-3.5 px-6 font-semibold">Contacto</th>
-                                        <th class="py-3.5 px-6 font-semibold">Médico Solicitante</th>
+                                        <th class="py-3.5 px-6 font-semibold">Edad</th>
+                                        <th class="py-3.5 px-6 font-semibold">Sexo</th>
+                                        <th class="py-3.5 px-6 font-semibold">Celular / Residencia</th>
                                         <th class="py-3.5 px-6 font-semibold text-right">Acciones</th>
                                     </tr>
                                 </thead>
@@ -1297,17 +1318,19 @@
                                     ${filtered.length === 0 ? `<tr><td colspan="6" class="py-10 text-center text-slate-400">No se encontraron pacientes.</td></tr>` :
                                     filtered.map(p => `
                                         <tr class="hover:bg-slate-50/80 transition-colors">
-                                            <td class="py-3.5 px-6 font-semibold text-slate-800">${p.name}</td>
-                                            <td class="py-3.5 px-6 font-mono text-xs text-slate-600">${p.ci}</td>
                                             <td class="py-3.5 px-6">
-                                                <span class="text-slate-700">${calculateAge(p.dob)}</span>
-                                                <span class="ml-1.5 px-2 py-0.5 text-[11px] font-semibold rounded ${p.sex === 'M' ? 'bg-blue-50 text-blue-700' : 'bg-pink-50 text-pink-700'}">${p.sex === 'M' ? 'Masculino' : 'Femenino'}</span>
+                                                <div class="font-semibold text-slate-800">${p.name}</div>
+                                                <div class="text-xs text-slate-400">Médico: ${p.doctor || 'Particular'}</div>
+                                            </td>
+                                            <td class="py-3.5 px-6 font-mono text-xs text-slate-600">${p.ci}</td>
+                                            <td class="py-3.5 px-6 text-slate-700 text-xs font-medium">${calculateAge(p.dob)}</td>
+                                            <td class="py-3.5 px-6">
+                                                <span class="px-2 py-0.5 text-[11px] font-semibold rounded ${p.sex === 'M' ? 'bg-blue-50 text-blue-700' : 'bg-pink-50 text-pink-700'}">${formatSexLabel(p.sex)}</span>
                                             </td>
                                             <td class="py-3.5 px-6 text-xs text-slate-600">
-                                                <div>${p.phone || '-'}</div>
-                                                <div class="text-slate-400">${p.email || ''}</div>
+                                                <div class="font-mono">${p.phone || '-'}</div>
+                                                <div class="text-slate-400">${p.address || '-'}</div>
                                             </td>
-                                            <td class="py-3.5 px-6 text-xs text-slate-600">${p.doctor || 'Particular'}</td>
                                             <td class="py-3.5 px-6 text-right space-x-1 whitespace-nowrap">
                                                 <button onclick="openNewOrderModal('${p.id}')" title="Nueva Orden" class="p-2 text-brand-600 hover:bg-brand-50 rounded-lg transition-colors">
                                                     <i data-lucide="file-plus-2" class="w-4 h-4"></i>
@@ -1347,6 +1370,7 @@
                     document.getElementById('patient-age-display').value = calculateAge(p.dob);
                     document.getElementById('patient-phone').value = p.phone || '';
                     document.getElementById('patient-email').value = p.email || '';
+                    document.getElementById('patient-address').value = p.address || '';
                     document.getElementById('patient-doctor').value = p.doctor || '';
                 }
             } else {
@@ -1366,6 +1390,7 @@
                 dob: document.getElementById('patient-dob').value,
                 phone: document.getElementById('patient-phone').value.trim(),
                 email: document.getElementById('patient-email').value.trim(),
+                address: document.getElementById('patient-address').value.trim(),
                 doctor: document.getElementById('patient-doctor').value.trim()
             };
 
@@ -1434,14 +1459,17 @@
                                 <tbody class="divide-y divide-slate-100 text-sm">
                                     ${list.length === 0 ? `<tr><td colspan="7" class="py-10 text-center text-slate-400">No hay órdenes en este filtro.</td></tr>` :
                                     list.map(ord => {
-                                        const pat = db.patients.find(p => p.id === ord.patientId) || { name: 'Paciente Eliminado', ci: '-' };
+                                        const pat = db.patients.find(p => p.id === ord.patientId) || { name: 'Paciente Eliminado', ci: '-', sex: 'M', dob: '' };
                                         const isVal = ord.status === 'validated';
+                                        const phoneVal = ord.phone || pat.phone || '-';
+                                        const addrVal = ord.address || pat.address || '';
                                         return `
                                             <tr class="hover:bg-slate-50/80 transition-colors">
                                                 <td class="py-3.5 px-6 font-mono font-semibold text-slate-800">${ord.id}</td>
                                                 <td class="py-3.5 px-6">
                                                     <div class="font-medium text-slate-800">${pat.name}</div>
-                                                    <div class="text-xs text-slate-400">CI: ${pat.ci} • ${ord.items.length} pruebas</div>
+                                                    <div class="text-xs text-slate-500">CI: ${pat.ci} • ${calculateAge(pat.dob)} • ${formatSexLabel(pat.sex)} • ${ord.items.length} pruebas</div>
+                                                    <div class="text-[11px] text-slate-400">Cel: ${phoneVal}${addrVal ? ` • ${addrVal}` : ''}</div>
                                                 </td>
                                                 <td class="py-3.5 px-6 text-xs text-slate-600">${ord.doctor || 'Particular'}</td>
                                                 <td class="py-3.5 px-6 text-xs text-slate-600">${formatDate(ord.createdAt)}</td>
@@ -1504,8 +1532,22 @@
         window.onOrderPatientChange = function() {
             const patId = document.getElementById('order-patient-id').value;
             const pat = db.patients.find(p => p.id === patId);
-            if (pat && pat.doctor) {
-                document.getElementById('order-doctor').value = pat.doctor;
+            if (pat) {
+                document.getElementById('order-doctor').value = pat.doctor || '';
+                document.getElementById('order-phone').value = pat.phone || '';
+                document.getElementById('order-address').value = pat.address || '';
+                document.getElementById('order-pat-age').textContent = calculateAge(pat.dob);
+                document.getElementById('order-pat-sex').textContent = formatSexLabel(pat.sex);
+                document.getElementById('order-pat-phone-preview').textContent = pat.phone || '-';
+                document.getElementById('order-pat-address-preview').textContent = pat.address || '-';
+            } else {
+                document.getElementById('order-doctor').value = '';
+                document.getElementById('order-phone').value = '';
+                document.getElementById('order-address').value = '';
+                document.getElementById('order-pat-age').textContent = '-';
+                document.getElementById('order-pat-sex').textContent = '-';
+                document.getElementById('order-pat-phone-preview').textContent = '-';
+                document.getElementById('order-pat-address-preview').textContent = '-';
             }
         };
 
@@ -1568,11 +1610,22 @@
                 return;
             }
 
+            const phoneVal = document.getElementById('order-phone').value.trim();
+            const addressVal = document.getElementById('order-address').value.trim();
+
+            const pat = db.patients.find(p => p.id === patientId);
+            if (pat) {
+                if (phoneVal) pat.phone = phoneVal;
+                if (addressVal) pat.address = addressVal;
+            }
+
             const nextNum = 1001 + db.orders.length;
             const newOrder = {
                 id: `ORD-${nextNum}-${Math.floor(10 + Math.random() * 89)}`,
                 patientId,
                 doctor: document.getElementById('order-doctor').value.trim() || 'Particular',
+                phone: phoneVal,
+                address: addressVal,
                 createdAt: new Date().toISOString(),
                 status: 'pending',
                 total,
@@ -1589,6 +1642,7 @@
             };
 
             db.orders.push(newOrder);
+            await syncBranch('patients');
             const ok = await syncBranch('orders');
             closeModal('modal-new-order');
             renderCurrentView();
@@ -1607,9 +1661,11 @@
             const ord = db.orders.find(o => o.id === orderId);
             if (!ord) return;
             activeOrderIdForResults = orderId;
-            const pat = db.patients.find(p => p.id === ord.patientId) || { name: 'Paciente', sex: 'M', dob: '' };
+            const pat = db.patients.find(p => p.id === ord.patientId) || { name: 'Paciente', sex: 'M', dob: '', phone: '', address: '' };
+            const phoneVal = ord.phone || pat.phone || '-';
+            const addrVal = ord.address || pat.address || '-';
 
-            document.getElementById('results-modal-subtitle').textContent = `Orden ${ord.id} • Paciente: ${pat.name} (${calculateAge(pat.dob)} / ${pat.sex === 'M' ? 'Masculino' : 'Femenino'})`;
+            document.getElementById('results-modal-subtitle').textContent = `Orden ${ord.id} • ${pat.name} • Edad: ${calculateAge(pat.dob)} • Sexo: ${formatSexLabel(pat.sex)} • Cel: ${phoneVal} • Domicilio: ${addrVal}`;
             document.getElementById('results-validate-checkbox').checked = ord.status === 'validated';
 
             document.getElementById('results-modal-body').innerHTML = ord.items.map((item, idx) => {
@@ -2291,6 +2347,8 @@
         function renderReportSheetsHtml(ord, pat, sheets, mode) {
             const logoW = db.settings.logoWidth || 56;
             const totalPages = sheets.length;
+            const phoneVal = ord.phone || pat.phone || '-';
+            const addrVal = ord.address || pat.address || '-';
 
             return sheets.map((sheet, pageIndex) => {
                 const rowsHtml = sheet.items.map(item => {
@@ -2337,11 +2395,14 @@
                                 </div>
                             </div>
 
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                                 <div><span class="text-slate-500">Paciente:</span> <strong class="text-slate-800">${pat.name}</strong></div>
                                 <div><span class="text-slate-500">CI:</span> <strong class="font-mono text-slate-800">${pat.ci}</strong></div>
-                                <div><span class="text-slate-500">Edad / Sexo:</span> <strong class="text-slate-800">${calculateAge(pat.dob)} / ${pat.sex === 'M' ? 'Masculino' : 'Femenino'}</strong></div>
+                                <div><span class="text-slate-500">Edad:</span> <strong class="text-slate-800">${calculateAge(pat.dob)}</strong></div>
+                                <div><span class="text-slate-500">Sexo:</span> <strong class="text-slate-800">${formatSexLabel(pat.sex)}</strong></div>
+                                <div><span class="text-slate-500">Celular:</span> <strong class="font-mono text-slate-800">${phoneVal}</strong></div>
                                 <div><span class="text-slate-500">Solicitante:</span> <strong class="text-slate-800">${ord.doctor || 'Particular'}</strong></div>
+                                <div class="sm:col-span-2"><span class="text-slate-500">Residencia / Domicilio:</span> <strong class="text-slate-800">${addrVal}</strong></div>
                             </div>
 
                             <div class="mb-3 px-3 py-2 rounded-lg bg-brand-50/70 border border-brand-200 flex items-center justify-between">
@@ -2381,7 +2442,7 @@
         function refreshCurrentReport() {
             const ord = db.orders.find(o => o.id === currentReportOrderId);
             if (!ord) return;
-            const pat = db.patients.find(p => p.id === ord.patientId) || { name: 'Paciente', ci: '-', sex: 'M', dob: '' };
+            const pat = db.patients.find(p => p.id === ord.patientId) || { name: 'Paciente', ci: '-', sex: 'M', dob: '', phone: '', address: '' };
             const sheets = buildReportSheets(ord, pat, reportGroupMode);
             document.getElementById('print-area').innerHTML = renderReportSheetsHtml(ord, pat, sheets, reportGroupMode);
         }
@@ -2448,5 +2509,6 @@
 
         lucide.createIcons();
     </script>
-</body>
-</html>
+
+</body></html>
+```[cite: 10]
