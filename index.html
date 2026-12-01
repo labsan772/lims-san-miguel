@@ -75,6 +75,16 @@
             margin-top: 24px;
         }
 
+        .report-sheet .text-slate-400 { color: #8a8a8a !important; }
+        .report-sheet .text-slate-500 { color: #6b6b6b !important; }
+        .report-sheet .text-slate-600 { color: #525252 !important; }
+        .report-sheet .text-slate-700 { color: #404040 !important; }
+        .report-sheet .text-slate-800 { color: #262626 !important; }
+        .report-sheet .text-slate-900 { color: #171717 !important; }
+        .report-sheet .border-slate-200 { border-color: #d4d4d4 !important; }
+        .report-sheet .border-slate-300 { border-color: #a3a3a3 !important; }
+        .report-sheet .border-slate-700 { border-color: #404040 !important; }
+
         @media print {
             @page {
                 size: letter portrait;
@@ -232,7 +242,7 @@
                         <span id="fb-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         <span id="fb-sync-text">En tiempo real</span>
                     </div>
-                    <span class="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded">LIMS v4.5</span>
+                    <span class="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded">LIMS v4.7</span>
                 </div>
                 <button onclick="logoutFirebase()" class="w-full text-left text-[11px] text-slate-400 hover:text-white flex items-center gap-1.5 pt-1">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" aria-hidden="true" class="lucide lucide-log-out w-3.5 h-3.5"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>
@@ -827,7 +837,8 @@
             logoWidth: 56,
             signature: '',
             signatureHeight: 48,
-            footerText: ''
+            footerText: '',
+            footerColor: '#e8c547'
         };
 
         let db = {
@@ -2267,7 +2278,7 @@
             document.getElementById('form-test').reset();
             document.getElementById('test-id').value = '';
             testSelectedProfileIds = new Set();
-            const seriesSet = new Set(['SERIE BLANCA', 'SERIE ROJA', 'PLAQUETAS', 'VSG']);
+            const seriesSet = new Set(['SERIE BLANCA', 'SERIE ROJA', 'PLAQUETAS', 'VSG', 'EXAMEN MACROSCÓPICO', 'EXAMEN QUÍMICO', 'EXAMEN MICROSCÓPICO']);
             db.tests.forEach(t => { if (t.series) seriesSet.add(t.series); });
             document.getElementById('series-options').innerHTML = [...seriesSet].map(s => `<option value="${s}"></option>`).join('');
             document.getElementById('test-area').innerHTML = db.areas.length
@@ -2677,8 +2688,17 @@
                             <input type="text" id="cfg-email" value="${db.settings.email || ''}" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
                         </div>
                         <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Orden de las series en el informe (una por línea)</label>
+                            <textarea id="cfg-series-order" rows="6" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono">${db.settings.seriesOrder !== undefined ? db.settings.seriesOrder : getDefaultSeriesOrder()}</textarea>
+                            <p class="text-[11px] text-slate-400 mt-1">Las series que no estén en la lista salen al final, en el orden en que aparecen.</p>
+                        </div>
+                        <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Pie del informe (una línea por dirección / sucursal)</label>
                             <textarea id="cfg-footer" rows="3" placeholder="Central : C/ Avaroa # 380 - Tarija - Bolivia&#10;Sucursal 1: C/ Julio Sucre S/N ..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">${db.settings.footerText || ''}</textarea>
+                            <div class="mt-2 flex items-center gap-2">
+                                <label class="text-xs text-slate-600">Color de la línea del pie:</label>
+                                <input type="color" id="cfg-footer-color" value="${db.settings.footerColor || '#e8c547'}" class="h-8 w-12 rounded border border-slate-300 cursor-pointer">
+                            </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -2706,6 +2726,8 @@
             db.settings.phone = document.getElementById('cfg-phone').value.trim();
             db.settings.email = document.getElementById('cfg-email').value.trim();
             db.settings.footerText = document.getElementById('cfg-footer').value.trim();
+            db.settings.footerColor = document.getElementById('cfg-footer-color').value;
+            db.settings.seriesOrder = document.getElementById('cfg-series-order').value;
             db.settings.directorName = document.getElementById('cfg-director').value.trim();
             db.settings.directorTitle = document.getElementById('cfg-director-title').value.trim();
             applyLabBranding();
@@ -2793,14 +2815,27 @@
             return entries;
         }
 
+        function getDefaultSeriesOrder() {
+            return ['SERIE BLANCA', 'SERIE ROJA', 'PLAQUETAS', 'VSG', 'EXAMEN MACROSCÓPICO', 'EXAMEN QUÍMICO', 'EXAMEN MICROSCÓPICO'].join('\n');
+        }
+
+        function getSeriesOrderList() {
+            const raw = db.settings.seriesOrder !== undefined ? db.settings.seriesOrder : getDefaultSeriesOrder();
+            return String(raw).split('\n').map(l => normText(l.trim())).filter(Boolean);
+        }
+
         function groupEntriesBySeries(entries) {
             const map = new Map();
             entries.forEach(en => {
-                const key = (en.test.series || '').trim();
-                if (!map.has(key)) map.set(key, { series: key, entries: [] });
+                const label = (en.test.series || '').trim();
+                const key = normText(label);
+                if (!map.has(key)) map.set(key, { series: label, entries: [] });
                 map.get(key).entries.push(en);
             });
-            return [...map.values()];
+            // Las series listadas en Configuración salen en ese orden; las demás, después y en orden de aparición
+            const order = getSeriesOrderList();
+            const rank = g => { const i = order.indexOf(normText(g.series)); return i === -1 ? 9999 : i; };
+            return [...map.values()].sort((a, b) => rank(a) - rank(b));
         }
 
         // Referencia para el informe: si depende del sexo se muestran ambos rangos (F / M)
@@ -2897,12 +2932,12 @@
                         </table>`;
                 }).join('');
 
-                const field = (label, val) => `<div class="truncate"><span class="font-semibold text-slate-900">${label}</span> <span class="text-slate-700">${val}</span></div>`;
+                const field = (label, val) => `<div style="font-size:11px;line-height:1.5;white-space:normal;overflow:visible;word-break:break-word;"><span style="font-weight:600;color:#171717;">${label}</span> <span style="color:#404040;">${val}</span></div>`;
                 const sexLabel = pat.sex === 'M' ? 'M' : 'F';
 
                 const patientBlock = `
                     <div class="text-center font-semibold text-sm text-slate-900 mt-3 mb-2">Solicitud de Laboratorio # ${ord.id}</div>
-                    <div class="border-y border-slate-300 py-2 mb-3 grid grid-cols-3 gap-x-4 gap-y-1.5 text-[10px]">
+                    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;row-gap:7px;padding:9px 0;margin-bottom:14px;border-top:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;">
                         ${field('Nombre:', pat.name || '')}
                         ${field('Documento:', pat.ci || '----')}
                         ${field('F.Nacimiento:', pat.dob || '----')}
@@ -2948,7 +2983,7 @@
                                 </div>
                             </div>` : ''}
                             ${hasOut ? '<div class="text-[10px] text-slate-600 mb-1"><span class="text-red-600 font-bold">↑</span> Valor alto &nbsp;&nbsp; <span class="text-blue-600 font-bold">↓</span> Valor bajo (fuera del rango de referencia)</div>' : ''}
-                            <div class="pt-2 text-center text-[10px] text-slate-500 leading-snug" style="border-top:1px solid #fde68a">
+                            <div class="text-center" style="border-top:2px solid ${s.footerColor || '#e8c547'};padding-top:8px;font-size:10.5px;line-height:1.5;color:#525252;">
                                 ${footerLines.map(l => `<div>${l}</div>`).join('')}
                             </div>
                         </div>
@@ -3019,7 +3054,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'lims_san_miguel_v4_5.html';
+            a.download = 'lims_san_miguel_v4_7.html';
             a.click();
             URL.revokeObjectURL(url);
             showToast('Archivo HTML descargado');
