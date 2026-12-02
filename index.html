@@ -88,7 +88,7 @@
         @media print {
             @page {
                 size: letter portrait;
-                margin: 10mm;
+                margin: 0; /* con margen 0 el navegador no imprime URL, título ni fecha */
             }
             html, body {
                 height: auto !important;
@@ -129,9 +129,10 @@
             }
             .report-sheet {
                 max-width: 100% !important;
-                min-height: 250mm !important;
+                min-height: 277mm !important;
                 margin: 0 !important;
-                padding: 0 !important;
+                padding: 12mm 13mm !important;
+                box-sizing: border-box !important;
                 border: none !important;
                 box-shadow: none !important;
             }
@@ -242,7 +243,7 @@
                         <span id="fb-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         <span id="fb-sync-text">En tiempo real</span>
                     </div>
-                    <span class="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded">LIMS v4.7</span>
+                    <span class="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded">LIMS v4.8</span>
                 </div>
                 <button onclick="logoutFirebase()" class="w-full text-left text-[11px] text-slate-400 hover:text-white flex items-center gap-1.5 pt-1">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" aria-hidden="true" class="lucide lucide-log-out w-3.5 h-3.5"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>
@@ -749,6 +750,7 @@
                         <select id="report-group-mode" onchange="changeReportGroupMode(this.value)" class="bg-slate-900 text-white font-semibold rounded-lg px-2 py-0.5 border border-slate-600 outline-none">
                             <option value="area">Categoría / Área</option>
                             <option value="profile">Perfil Clínico</option>
+                            <option value="together">Todo junto (sin separar)</option>
                         </select>
                     </div>
                 </div>
@@ -779,6 +781,29 @@
                 <div id="print-area" class="w-full max-w-[215mm]">
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Opciones de impresión -->
+    <div id="modal-print-options" class="no-print fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 backdrop-blur-xs" style="z-index:60;">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6">
+            <h3 class="font-bold text-slate-800 text-lg">¿Cómo quieres imprimir?</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-4">Elige cómo salen las pruebas en el informe.</p>
+            <div class="space-y-2.5">
+                <button type="button" onclick="printWithMode('area')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 transition-colors">
+                    <div class="font-semibold text-slate-800 text-sm">Separado por categorías</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Una hoja por cada área (hematología, química, orina…).</div>
+                </button>
+                <button type="button" onclick="printWithMode('profile')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 transition-colors">
+                    <div class="font-semibold text-slate-800 text-sm">Separado por perfiles</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Una hoja por cada perfil clínico de la orden.</div>
+                </button>
+                <button type="button" onclick="printWithMode('together')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 transition-colors">
+                    <div class="font-semibold text-slate-800 text-sm">Todo junto</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Sin separar por categorías: las pruebas siguen una tras otra y solo se cambia de hoja cuando se llena.</div>
+                </button>
+            </div>
+            <button type="button" onclick="closeModal('modal-print-options')" class="mt-4 w-full py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancelar</button>
         </div>
     </div>
 
@@ -2739,6 +2764,9 @@
         // INFORME CLÍNICO (CON METODOLOGÍA POR PRUEBA / RESULTADO)
         // =====================================================================
         function buildReportSheets(ord, pat, mode = 'area') {
+            if (mode === 'together') {
+                return [{ title: '', subtitle: '', items: (ord.items || []).slice() }];
+            }
             const groupedMap = new Map();
 
             const addToGroup = (key, title, subtitle, item) => {
@@ -3001,7 +3029,7 @@
         }
 
         window.changeReportGroupMode = function(mode) {
-            reportGroupMode = mode === 'profile' ? 'profile' : 'area';
+            reportGroupMode = ['area', 'profile', 'together'].includes(mode) ? mode : 'area';
             refreshCurrentReport();
         };
 
@@ -3017,7 +3045,21 @@
         };
 
         window.handleSmartPrint = function() {
-            window.print();
+            openModal('modal-print-options');
+        };
+
+        window.printWithMode = function(mode) {
+            closeModal('modal-print-options');
+            reportGroupMode = ['area', 'profile', 'together'].includes(mode) ? mode : 'area';
+            const sel = document.getElementById('report-group-mode');
+            if (sel) sel.value = reportGroupMode;
+            refreshCurrentReport();
+            // El título de la pestaña se usa como nombre sugerido al "Guardar como PDF"
+            const prevTitle = document.title;
+            document.title = `Informe ${currentReportOrderId || ''}`.trim();
+            const restore = () => { document.title = prevTitle; window.removeEventListener('afterprint', restore); };
+            window.addEventListener('afterprint', restore);
+            setTimeout(() => window.print(), 150);
         };
 
         window.generateReportPDF = async function() {
@@ -3054,7 +3096,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'lims_san_miguel_v4_7.html';
+            a.download = 'lims_san_miguel_v4_8.html';
             a.click();
             URL.revokeObjectURL(url);
             showToast('Archivo HTML descargado');
